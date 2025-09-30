@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://nk0vqmcbj4uy"]
+
+[node name="game" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="score" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 752.0
+offset_top = -320.0
+offset_right = 981.0
+offset_bottom = -147.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "SCORE:00
+
+"

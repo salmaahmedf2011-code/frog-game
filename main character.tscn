@@ -1,0 +1,91 @@
+[gd_scene load_steps=11 format=3 uid="uid://bbqccxle1km1r"]
+
+[ext_resource type="Script" uid="uid://cbphjdpfqwav6" path="res://main_character.gd" id="1_tlhv4"]
+[ext_resource type="Texture2D" uid="uid://dfr68i458uglt" path="res://tashkent-uzbekistan-november-super-mario-world-pixelated-retro-video-game-character-set-poses-pixel-art-illustration-old-school-201432004-removebg-preview.png" id="2_tlhv4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exwxl"]
+atlas = ExtResource("2_tlhv4")
+region = Rect2(150, 0, 150, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aews8"]
+atlas = ExtResource("2_tlhv4")
+region = Rect2(150, 368, 150, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_koinl"]
+atlas = ExtResource("2_tlhv4")
+region = Rect2(150, 0, 150, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1l0c"]
+atlas = ExtResource("2_tlhv4")
+region = Rect2(150, 368, 150, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phauc"]
+atlas = ExtResource("2_tlhv4")
+region = Rect2(150, 0, 150, 184)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkou3"]
+atlas = ExtResource("2_tlhv4")
+region = Rect2(150, 368, 150, 184)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s86oc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exwxl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aews8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_koinl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1l0c")
+}],
+"loop": true,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phauc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkou3")
+}],
+"loop": true,
+"name": &"runing",
+"speed": 2.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_exwxl"]
+radius = 21.0
+height = 68.0
+
+[node name="player" type="CharacterBody2D"]
+script = ExtResource("1_tlhv4")
+
+[node name="Jump(32x32)" type="AnimatedSprite2D" parent="."]
+position = Vector2(53, -27)
+scale = Vector2(0.4969792, 0.4619566)
+sprite_frames = SubResource("SpriteFrames_s86oc")
+animation = &"runing"
+autoplay = "default"
+frame_progress = 0.057734177
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(52, -29)
+shape = SubResource("CapsuleShape2D_exwxl")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+texture_filter = 1
+position = Vector2(60, 8)
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
